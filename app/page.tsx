@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import Marquee from "react-fast-marquee";
+import TiltedCard from "@/components/TiltedCard";
 import {
   Menu,
   X,
@@ -36,6 +37,7 @@ const galleryPowertools = "/generated_images/gallery-powertools.jpg";
 const galleryPpe = "/generated_images/gallery-ppe.jpg";
 const galleryBearings = "/generated_images/gallery-bearings.jpg";
 const galleryStorefront = "/generated_images/gallery-storefront.jpg";
+const tvsBanner = "/tvs.jpeg";
 
 export default function LandingPage() {
   const [scrolled, setScrolled] = useState(false);
@@ -242,7 +244,6 @@ ${details}`;
           { name: "Addison",       wordmark: "ADDISON",  bg: "#0c4a6e", fg: "#fff", style: "sans",   category: "Cutting Tools" },
           { name: "Janatics",      wordmark: "JANATICS", bg: "#92400e", fg: "#fff", style: "sans",   category: "Pneumatics"    },
           { name: "SPAC",          wordmark: "SPAC",     bg: "#134e4a", fg: "#fff", style: "bold",   category: "Pneumatics"    },
-          { name: "TVS Fasteners", wordmark: "TVS",      bg: "#b91c1c", fg: "#fff", style: "bold",   category: "Fasteners"     },
           { name: "Rolon",         wordmark: "ROLON",    bg: "#9d174d", fg: "#fff", style: "bold",   category: "Chains"        },
           { name: "Renold",        wordmark: "Renold",   bg: "#1e3a5f", fg: "#fff", style: "italic", category: "Chains"        },
           { name: "Diamond",       wordmark: "DIAMOND",  bg: "#1e40af", fg: "#fff", style: "bold",   category: "Chains"        },
@@ -299,6 +300,22 @@ ${details}`;
                 Authorized distributor of India's and the world's most respected industrial brands.
               </motion.p>
               <motion.div variants={fadeUpVariant} className="mt-5 mx-auto w-16 h-1 rounded-full bg-[var(--color-he-blue)]" />
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.6 }}
+              className="container mx-auto px-4 md:px-8 mb-14"
+            >
+              <p className="text-center text-[var(--color-he-blue)] font-bold uppercase tracking-widest text-sm mb-4">
+                Featured Partner
+              </p>
+              <TiltedCard
+                imageSrc={tvsBanner}
+                altText="Hosur Enterprises — Authorised Distributor of TVS Fasteners"
+              />
             </motion.div>
 
             <Marquee speed={36} gradient={false} pauseOnHover>
